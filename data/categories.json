@@ -6671,6 +6671,20 @@
     "e5"
    ],
    "storia": false
+  },
+  "452": {
+   "tema": [
+    "ia",
+    "cur"
+   ],
+   "percorso": [
+    "trov"
+   ],
+   "serie": [],
+   "epoca": [
+    "e5"
+   ],
+   "storia": false
   }
  },
  "start_here": [
@@ -6687,6 +6701,7 @@
  ],
  "auto": [
   450,
-  451
+  451,
+  452
  ]
 }
