@@ -181,7 +181,7 @@ MENU = [("Credenziali", "https://robingood.com/it/#proof"),
         ("English", "https://robingood.com/")]
 
 # Riga in fondo a ogni pagina, con i link al resto di robingood.com.
-MORE = ('<nav class="rg-more" aria-label="Altro di Robin Good">Altro di <a href="https://robingood.com/it/">Robin Good</a>: '
+MORE = ('<nav class="rg-more" aria-label="Robin Good"><a href="https://robingood.com/it/">Robin Good</a>: '
         '<a href="https://robingood.com/tools/">Tools</a> · <a href="https://robingood.com/music/">Music</a> · '
         '<a href="https://robingood.com/mentions-and-citations/">Mentions</a> · '
         '<a href="https://robingood.com/interviews-talks-presentations/">Interviews</a> · '
