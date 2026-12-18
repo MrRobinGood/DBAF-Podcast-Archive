@@ -166,26 +166,36 @@ details{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
 .clear{font:600 13px system-ui,sans-serif;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}
 @media(max-width:600px){.tiles{grid-template-columns:repeat(2,1fr)}.tabs button{padding:8px 10px;font-size:15px}}
 footer{font:13px system-ui,sans-serif;color:var(--muted);text-align:center;padding:30px 20px}
+.rg-more{display:block;margin-top:8px;line-height:1.8}.rg-more a{color:inherit}
 """
 
 
 ICONS = ""
 
 
-MENU = [("Key Ideas", "https://robingood.com/key-ideas/"),
-        ("Interviews &amp; Presentations", "https://robingood.com/interviews-talks-presentations/"),
-        ("Tools", "https://robingood.com/tools/"),
-        ("Music", "https://robingood.com/music/"),
-        ("Podcast", "https://robingood.com/it/podcast/")]
+# Dic 2026: stesso menu della pagina italiana robingood.com/it/ (Robin, 18 dic 2026).
+MENU = [("Credenziali", "https://robingood.com/it/#proof"),
+        ("Cosa offro", "https://robingood.com/it/#offer"),
+        ("Come penso", "https://robingood.com/it/#think"),
+        ("Podcast", "https://robingood.com/it/podcast/"),
+        ("English", "https://robingood.com/")]
+
+# Riga in fondo a ogni pagina, con i link al resto di robingood.com.
+MORE = ('<nav class="rg-more" aria-label="Altro di Robin Good">Altro di <a href="https://robingood.com/it/">Robin Good</a>: '
+        '<a href="https://robingood.com/tools/">Tools</a> · <a href="https://robingood.com/music/">Music</a> · '
+        '<a href="https://robingood.com/mentions-and-citations/">Mentions</a> · '
+        '<a href="https://robingood.com/interviews-talks-presentations/">Interviews</a> · '
+        '<a href="https://robingood.com/key-ideas/">Key Ideas</a> · '
+        '<a href="https://robingooditalia.substack.com" target="_blank" rel="noopener">TRUST-able in italiano</a></nav>')
 
 
 def sitebar(prefix=""):
     """Barra del sito robingood.com (wordmark + menu), uguale a /music/."""
-    links = "".join(f'<a href="{u}" aria-current="page">{l}</a>' if l == "Podcast" else f'<a href="{u}">{l}</a>'
+    links = "".join(f'<a href="{u}" aria-current="page">{l}</a>' if l == "Podcast" else (f'<a href="{u}" lang="en">{l}</a>' if l == "English" else f'<a href="{u}">{l}</a>')
                     for l, u in MENU)
     return (f'<div class="sitebar"><div class="in"><a href="https://robingood.com/" aria-label="Robin Good homepage">'
             f'<img src="{prefix}assets/wordmark.svg" alt="Robin Good" width="148" height="34"></a>'
-            f'<nav aria-label="Main navigation" lang="en">{links}</nav></div></div>')
+            f'<nav aria-label="Menu principale">{links}</nav></div></div>')
 
 
 def page(title, body, desc="", canonical="", image=""):
@@ -268,7 +278,7 @@ def main():
 <div class="desc">{esc(e['description'])}</div>
 {tr_block}
 {nav}
-</article><footer>{esc(cfg.get('footer', ''))}</footer>"""
+</article><footer>{esc(cfg.get('footer', ''))}{MORE}</footer>"""
         canon = f"{base_url}/puntate/{e['slug']}.html" if base_url else ""
         (DOCS / "puntate" / f"{e['slug']}.html").write_text(
             page(f"#{n} {e['title']} · {cfg.get('show_name', 'da Brand a Friend')}", body, short(summary, 155), canon, cover_abs),
@@ -292,7 +302,7 @@ def main():
 <div class="opts"><label><input type="checkbox" id="nostory"> Nascondi le storie di vita</label>
 <label><input type="checkbox" id="oldfirst"> Dalla prima puntata</label></div>
 <div class="grid" id="grid"></div></section></div>
-<footer>{esc(cfg.get('footer', ''))}</footer>
+<footer>{esc(cfg.get('footer', ''))}{MORE}</footer>
 <script>
 const D={data_js};
 const MESI=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
